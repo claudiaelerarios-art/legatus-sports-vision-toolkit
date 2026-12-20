@@ -31,7 +31,7 @@ def trajectory_length(points):
 
     return sum(
         point_distance(a, b)
-        for a, b in zip(points, points[1:])
+        for a, b in zip(points, points[1:], strict=False)
     )
 
 
@@ -54,8 +54,8 @@ def evaluate_trajectory(reference, predicted, tolerance_px=4.0):
     correct_absence = 0
     reference_count = 0
 
-    for expected, observed in zip(reference, predicted):
-        if expected is not None:
+    for expected, observed in zip(reference, predicted, strict=True): 
+    if expected is not None:
             expected = _validate_point(expected)
 
         if observed is not None:
