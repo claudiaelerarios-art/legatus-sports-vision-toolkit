@@ -1,0 +1,47 @@
+name: LEGATUS Package Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install build tools
+        run: python -m pip install build twine
+
+      - name: Build distribution
+        run: python -m build
+
+      - name: Validate package metadata
+        run: python -m twine check dist/*
+
+      - name: Install built package
+        run: python -m pip install dist/*.whl
+
+      - name: Verify package import
+        run: python -c "import legatus_vision"
+
+      - name: Verify installed version
+        run: |
+          python -c "from importlib.metadata import version; assert version('legatus-sports-vision-toolkit') == '0.1.0'"
