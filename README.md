@@ -2,6 +2,7 @@
 
 **Open-source research tools for accessible, reliable and reproducible sports computer vision.**
 
+[![CI](https://github.com/claudiaelerarios-art/legatus-sports-vision-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/claudiaelerarios-art/legatus-sports-vision-toolkit/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/License-MIT-gold)
 ![Language](https://img.shields.io/badge/Language-Python-blue)
 ![Status](https://img.shields.io/badge/Status-Active_Development-orange)
