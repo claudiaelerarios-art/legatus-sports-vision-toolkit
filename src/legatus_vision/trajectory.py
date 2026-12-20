@@ -54,13 +54,12 @@ def evaluate_trajectory(reference, predicted, tolerance_px=4.0):
     correct_absence = 0
     reference_count = 0
 
-    for expected, observed in zip(reference, predicted, strict=True): 
-    if expected is not None:
+    for expected, observed in zip(reference, predicted, strict=True):
+        if expected is not None:
             expected = _validate_point(expected)
 
         if observed is not None:
             observed = _validate_point(observed)
-
         if expected is None:
             if observed is None:
                 correct_absence += 1
