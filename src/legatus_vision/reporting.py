@@ -39,9 +39,8 @@ def render_markdown(report):
         "",
     ]
 
-    for name, scenario in report["scenarios"].items():
+    for name, scenario in sorted(report["scenarios"].items()):
         title = name.replace("_", " ").title()
-
         lines.extend([
             f"### {title}",
             "",
